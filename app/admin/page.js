@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { loadFriends, saveFriend, isDemo } from "../../lib/store";
+import { checkPassword } from "./actions";
 
 const PASSWORD = process.env.NEXT_PUBLIC_ADMIN_PASSWORD || "santa";
 
@@ -13,7 +14,7 @@ export default function Admin() {
 
   const login = async (e) => {
     e.preventDefault();
-    if (password !== PASSWORD) return setError("Wrong password.");
+    if (!(await checkPassword(password))) return setError("Wrong password.");
     setBusy(true);
     setError("");
     try {
