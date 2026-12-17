@@ -4,7 +4,7 @@ import { useState } from "react";
 import { loadFriends, saveFriend, isDemo } from "../../lib/store";
 import { checkPassword } from "./actions";
 
-const PASSWORD = process.env.NEXT_PUBLIC_ADMIN_PASSWORD || "santa";
+const PASSWORD = process.env.ADMIN_PASSWORD || "santa";
 
 export default function Admin() {
   const [password, setPassword] = useState("");
