@@ -1,0 +1,135 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow-x: hidden;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1.2rem;
+  font-weight: 500;
+  color: #2f2f2f;
+  background: #fff;
+}
+h1, h2 { font-weight: 400; }
+a { color: #47602b; }
+main { position: relative; z-index: 1; }
+
+.snow { position: fixed; inset: 0; overflow: hidden; pointer-events: none; }
+.snow span { position: absolute; top: -2%; border-radius: 50%; background: #c9d6e2; opacity: 0.55; animation: fall linear infinite; }
+@keyframes fall { to { transform: translate(30px, 108vh); } }
+
+/* ---------- the painting ---------- */
+.home { min-height: 100vh; min-height: 100dvh; display: flex; align-items: center; justify-content: center; }
+
+/* Phone / portrait: same layout as the original painting (1080 x 1920). */
+.stage {
+  position: relative; container-type: inline-size; aspect-ratio: 1080 / 1920;
+  width: min(100vw, 100dvh * 1080 / 1920);
+  animation: appear 1.2s ease;
+}
+h1 {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  text-align: center; white-space: nowrap; font-size: 14cqw; line-height: 0.95;
+}
+.tree, .skier { position: absolute; }
+.tree { width: 25.5%; }
+.tree1 { left: 58%; top: 3%; }
+.tree2 { left: 11%; top: 23.3%; width: 28%; }
+.tree3 { left: 44%; top: 63.5%; width: 27.5%; }
+
+.skier { width: 18.5%; }
+.skier1 { left: 25.5%; top: 4.4%; width: 17%; }
+.skier2 { left: 70.5%; top: 23.5%; }
+.skier3 { left: 2%; top: 44.7%; width: 20%; }
+.skier4 { left: 75%; top: 53%; width: 20%; }
+.skier5 { left: 20%; top: 77.8%; width: 19.5%; }
+
+.skier button {
+  display: block; width: 100%; border: 0; background: none; cursor: pointer; border-radius: 12px;
+  transition: transform 0.35s ease;
+}
+.skier img, .tree { display: block; height: auto; }
+.skier img { width: 100%; }
+.skier button:hover, .skier button:focus-visible { transform: scale(1.12) rotate(-6deg); }
+.skier:hover, .skier:focus-within { z-index: 2; }
+.tag {
+  position: absolute; left: 100%; top: 40%; white-space: nowrap; pointer-events: none;
+  font-style: italic; font-size: clamp(1.05rem, 4.5cqw, 1.5rem);
+  opacity: 0; transform: translateX(8px); transition: 0.3s ease;
+}
+.skier button:hover + .tag, .skier button:focus-visible + .tag { opacity: 1; transform: none; }
+/* Skiers on the right edge put their name underneath so it isn't cut off. */
+.skier2 .tag, .skier4 .tag { left: 0; right: 0; top: 100%; text-align: center; }
+
+/* Touch screens have no hover, so names sit under each skier. */
+@media (hover: none) {
+  .skier .tag { left: -20%; right: -20%; top: 100%; text-align: center; opacity: 1; transform: none; }
+}
+
+/* Desktop / landscape: the same pieces spread wide. */
+@media (min-aspect-ratio: 1/1) {
+  .stage { aspect-ratio: 16 / 9; width: min(100vw, 100dvh * 16 / 9); }
+  h1 { font-size: 7cqw; }
+  .tree { width: 13.5%; }
+  .tree1 { left: 61%; top: 4%; }
+  .tree2 { left: 8%; top: 17%; width: 14.5%; }
+  .tree3 { left: 49%; top: 65%; width: 12.5%; }
+  .skier { width: 9.5%; }
+  .skier1 { left: 27%; top: 8%; width: 9%; }
+  .skier2 { left: 82%; top: 18%; }
+  .skier3 { left: 15%; top: 62%; width: 10%; }
+  .skier4 { left: 75%; top: 58%; width: 10%; }
+  .skier5 { left: 34%; top: 69%; width: 10%; }
+  .tag { font-size: clamp(1.05rem, 1.8cqw, 1.6rem); }
+}
+
+/* ---------- cards ---------- */
+.overlay {
+  position: fixed; inset: 0; z-index: 10; display: flex; padding: 16px; overflow-y: auto;
+  background: rgba(255, 255, 255, 0.85); backdrop-filter: blur(5px);
+}
+.modal {
+  width: 100%; max-width: 440px; margin: auto; padding: 10px; background: #fff;
+  border: 1px solid #ddd8cc; box-shadow: 0 18px 50px rgba(50, 45, 30, 0.12); animation: appear 0.5s ease;
+}
+.paper {
+  position: relative; border: 1px solid #ddd8cc; padding: 32px 24px;
+  text-align: center; overflow-wrap: anywhere;
+}
+.paper h2 { font-size: 2.1rem; line-height: 1.15; margin-bottom: 14px; }
+.scene { display: flex; justify-content: center; align-items: flex-end; gap: 14px; margin-bottom: 20px; }
+.scene img { width: 72px; height: auto; }
+.scene .me { width: 108px; }
+.last-tree { width: 64px; height: auto; margin-top: 22px; }
+.avatar { width: 90px; height: 110px; object-fit: contain; }
+.close { position: absolute; top: 4px; right: 12px; border: 0; background: none; font: 2rem "Cormorant Garamond", serif; color: #777; cursor: pointer; }
+label { display: block; margin-bottom: 14px; }
+input, textarea {
+  display: block; width: 100%; margin-top: 4px; padding: 8px 4px; font: inherit; color: inherit;
+  border: 0; border-bottom: 1px solid #9a9486; border-radius: 0; background: transparent;
+}
+input:focus, textarea:focus { outline: none; border-bottom: 2px solid #47602b; }
+textarea { border: 1px solid #9a9486; padding: 10px; }
+#guess, #pw { margin-bottom: 14px; text-align: center; }
+.btn {
+  margin-top: 8px; padding: 10px 32px; border: 1px solid #2f2f2f; border-radius: 40px; cursor: pointer;
+  background: #2f2f2f; color: #fff; font: 500 1.15rem "Cormorant Garamond", serif;
+}
+.btn:disabled { opacity: 0.4; cursor: default; }
+.wrong { color: #8c2a22; font-style: italic; margin-bottom: 8px; }
+.message { font-size: 1.45rem; line-height: 1.55; white-space: pre-wrap; }
+.sign { font-size: 2rem; margin-top: 4px; }
+@keyframes appear { from { opacity: 0; transform: translateY(8px); } }
+
+.notice { position: fixed; bottom: 12px; left: 12px; right: 12px; z-index: 5; text-align: center; background: #fff; border: 1px solid #8c2a22; padding: 10px; }
+.admin { padding: 40px 16px; }
+.admin h1 { position: static; transform: none; text-align: center; font-size: 3rem; line-height: 1.1; }
+.admin .notice { position: static; max-width: 440px; margin: 16px auto; }
+.admin .modal { margin: 24px auto; }
+.subtitle { text-align: center; }
+.status { min-height: 1.4em; margin-top: 8px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .snow { display: none; }
+}

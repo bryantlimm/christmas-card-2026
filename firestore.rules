@@ -1,0 +1,9 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Only the five card documents, no expiry date.
+    match /friends/{id} {
+      allow read, write: if id in ['1', '2', '3', '4', '5'];
+    }
+  }
+}
