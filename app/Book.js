@@ -164,7 +164,7 @@ export default function Book({ friend, onClose }) {
       >
         {current === "intro" && (
           <div className="page opener">
-            <div className="opener-stage" key={introStep}>
+            <div className={`opener-stage ${line.kind === "finale" ? "finale-stage" : ""}`} key={introStep}>
               <p
                 className={`opener-line ${line.kind}`}
                 style={{ animationDuration: `${line.ms}ms` }}
@@ -175,6 +175,7 @@ export default function Book({ friend, onClose }) {
               {line.kind === "item" && <Confetti count={18} mode="burst" />}
               {line.kind === "finale" && (
                 <>
+                  <img className="finale-guy" src="/silly-silly-guy.gif" alt="A little character celebrating" />
                   <Confetti count={46} mode="burst" />
                   <Confetti count={34} mode="left" />
                   <Confetti count={34} mode="right" />
