@@ -2,9 +2,8 @@
 
 import { useState } from "react";
 import { loadFriends, saveFriend, isDemo } from "../../lib/store";
-import { checkPassword } from "./actions";
 
-const PASSWORD = process.env.ADMIN_PASSWORD || "santa";
+const PASSWORD = process.env.NEXT_PUBLIC_ADMIN_PASSWORD || "santa";
 
 export default function Admin() {
   const [password, setPassword] = useState("");
@@ -14,7 +13,7 @@ export default function Admin() {
 
   const login = async (e) => {
     e.preventDefault();
-    if (!(await checkPassword(password))) return setError("Wrong password.");
+    if (password !== PASSWORD) return setError("Wrong password.");
     setBusy(true);
     setError("");
     try {
@@ -86,7 +85,9 @@ function Editor({ initial }) {
         <label>Name<input {...field("name")} /></label>
         <label>Security question<input {...field("question")} /></label>
         <label>Answer<input {...field("answer")} /></label>
-        <label>Message<textarea rows={5} {...field("message")} /></label>
+        <label>Page 2 text (short)<textarea rows={3} {...field("note")} /></label>
+        <label>Page 3 letter<textarea rows={6} {...field("message")} /></label>
+        <p className="hint">Page 1 photos: put friend{form.id}_photo1.jpg, friend{form.id}_photo2.jpg … in the public folder.</p>
         <button className="btn">Save</button>
         <p className="status" role="status">{status}</p>
       </div>

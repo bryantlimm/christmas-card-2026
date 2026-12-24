@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { loadFriends, IDS } from "../lib/store";
+import Book from "./Book";
 
 const TREES = [1, 2, 3];
 
@@ -90,6 +91,14 @@ function CardModal({ friend, onClose }) {
     else setWrong((n) => n + 1);
   };
 
+  if (solved) {
+    return (
+      <div className="overlay" onClick={onClose}>
+        <Book friend={friend} onClose={onClose} />
+      </div>
+    );
+  }
+
   return (
     <div className="overlay" onClick={onClose}>
       <div className="modal" role="dialog" aria-modal="true" onClick={(e) => e.stopPropagation()}>
@@ -99,13 +108,6 @@ function CardModal({ friend, onClose }) {
 
           {!ready ? (
             <p>This card is still being written. Check back soon!</p>
-          ) : solved ? (
-            <div className="reveal">
-              <h2>Dear {friend.name || "friend"},</h2>
-              <p className="message">{friend.message || "Merry Christmas!"}</p>
-              <img className="last-tree" src="/tree3.png" alt="" />
-              <p className="sign">Merry Christmas</p>
-            </div>
           ) : (
             <form onSubmit={submit}>
               <h2>Before you open it…</h2>
