@@ -6,6 +6,17 @@ const MAX_PHOTOS = 12;
 
 // Looks for /friend{id}_photo1.jpg, photo2.jpg ... in the public folder
 // and stops at the first one that is missing.
+const EXTENSIONS = ["jpg", "JPG", "jpeg", "JPEG", "png", "PNG"];
+
+function tryLoad(src) {
+  return new Promise((res) => {
+    const im = new Image();
+    im.onload = () => res(true);
+    im.onerror = () => res(false);
+    im.src = src;
+  });
+}
+
 function usePhotos(id) {
   const [photos, setPhotos] = useState(null);
   useEffect(() => {
@@ -13,15 +24,13 @@ function usePhotos(id) {
     (async () => {
       const found = [];
       for (let n = 1; n <= MAX_PHOTOS; n++) {
-        const src = `/friend${id}_photo${n}.jpg`;
-        const ok = await new Promise((res) => {
-          const im = new Image();
-          im.onload = () => res(true);
-          im.onerror = () => res(false);
-          im.src = src;
-        });
-        if (!ok) break;
-        found.push(src);
+        let hit = null;
+        for (const ext of EXTENSIONS) {
+          const src = `/friend${id}_photo${n}.${ext}`;
+          if (await tryLoad(src)) { hit = src; break; }
+        }
+        if (!hit) break;
+        found.push(hit);
       }
       if (!dead) setPhotos(found);
     })();
